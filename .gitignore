@@ -1,0 +1,50 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# =====================
+# Django
+# =====================
+*.sqlite3
+db.sqlite3
+*.log
+staticfiles/
+media/
+
+# Django secret keys
+*.secret
+*.env
+.env.*
+.ledger
+
+# =====================
+# Streamlit
+# =====================
+.streamlit/
+
+# =====================
+# OS
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# IDE / Editor
+# =====================
+.vscode/
+.idea/
