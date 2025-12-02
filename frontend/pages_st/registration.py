@@ -7,7 +7,7 @@ class Registration:
 
     def run(self):
         if st.session_state["logged_in"]:
-            st.header("You are already logged in")
+            st.header(f"You are already logged in {st.session_state["username"]}")
             if st.button(":red[Log out]"):
                 st.session_state["cancel_token"] = True
                 st.session_state["logged_in"] = False
@@ -19,8 +19,6 @@ class Registration:
             email = st.text_input("email")
             password = st.text_input("password", type="password")
             password2 = st.text_input("rewrite password", type="password")
-
-
 
             st.divider()
             if st.button("Sign In", icon=":material/rocket_launch:"):

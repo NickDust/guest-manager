@@ -13,11 +13,13 @@ class Database:
                 host= os.getenv("HOST"))
         self.cur = self.conn.cursor()
 
-    # def create_cache(self):
-    #     self.cur.execute("""CREATE TABLE IF NOT EXISTS cache(
-    #             id SERIAL PRIMARY KEY,
-    #             VARCHAR (80),
-    #             description TEXT,
-    #             url TEXT,
-    #             date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""")
-    #     self.conn.commit()
+    def create_hours(self):
+        self.cur.execute("""CREATE TABLE IF NOT EXISTS Hours(
+                id SERIAL PRIMARY KEY,
+                clock_in DATETIME (80),
+                description TEXT,
+                url TEXT,
+                date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP)""")
+        self.conn.commit()
+    
+    def create_user(self)

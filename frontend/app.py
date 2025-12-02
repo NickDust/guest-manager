@@ -4,11 +4,15 @@ from pages_st.registration import Registration
 from pages_st.login import LoginPage
 from pages_st.add_guest import AddGuest
 from pages_st.guest_list import GuestList
+from pages_st.dashboard import Dashboard
 import extra_streamlit_components as stx
 
 cookie_manager = stx.CookieManager()
 cookie_token = cookie_manager.get("auth_token")
-st.write(cookie_manager.get("auth_token"))
+st.write(cookie_token)
+
+if "username" not in st.session_state:
+    st.session_state["username"] = ""
 
 if "cancel_token" not in st.session_state:
     st.session_state["cancel_token"] = False
@@ -24,12 +28,16 @@ if "logged_in" not in st.session_state:
     st.session_state["logged_in"] = False
 
 if st.session_state["cancel_token"] == True:
-    cookie_manager.delete("auth_token")
     st.session_state["logged_in"] = False
-
+    if cookie_token:
+        cookie_manager.delete("auth_token")
+    
 if cookie_token:
     st.session_state["logged_in"] = True
-    st.session_state["token"] = cookie_token
+    token = cookie_token.get("token")
+    username = cookie_token.get("username")
+    st.session_state["token"] = token
+    st.session_state["username"] = username
 
 
 class App:
@@ -55,7 +63,7 @@ class App:
 
         #--SideBar Radio--
         if st.session_state["logged_in"] == False:
-            st.session_state["page"] = st.sidebar.radio("Go to:", ["Sign in", "Login", "Dashboard"], index=["Sign in", "Login", "Dashboard"].index(st.session_state["page"]))
+            st.session_state["page"] = st.sidebar.radio("Go to:", ["Sign in", "Login"], index=["Sign in", "Login"].index(st.session_state["page"]))
         else:
             st.session_state["page"] = st.sidebar.radio("Go to:", ["Sign in", "Login", "Dashboard","Add New Guest", "Guest List"], index=["Sign in", "Login", "Dashboard","Add New Guest", "Guest List"].index(st.session_state["page"]))
 
@@ -66,7 +74,12 @@ class App:
         elif st.session_state["page"] == "Login":
             LoginPage.run(self)
             if st.session_state["logged_in"] == True:
-                cookie_manager.set("auth_token", val= st.session_state["token"])
+                api = ApiClient()
+                user_cookie = {
+                    "token": api.token,
+                    "username": st.session_state["username"]
+                }
+                cookie_manager.set("auth_token", val=user_cookie, max_age=86400)
             
         if st.session_state["token"] and st.session_state["logged_in"] == True:
             if st.session_state["page"] == "Add New Guest":
@@ -74,6 +87,9 @@ class App:
 
             elif st.session_state["page"] == "Guest List":
                 GuestList.run(self)
+
+            elif st.session_state["page"] == "Dashboard":
+                Dashboard.run(self)
 
 if __name__ == "__main__":
     App().run()

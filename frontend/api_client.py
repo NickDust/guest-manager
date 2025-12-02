@@ -64,8 +64,11 @@ class ApiClient:
         data = {"username": username,
                 "password": pasw}
         response = r.post(url, data)
+        if response.status_code != 200:
+            return False
         responsed_data = response.json()
         self.set_token(responsed_data["token"])
+        st.session_state["username"] = username
         return responsed_data
     
     def add_guest(self, f_name, l_name, email, phone, special_r=None, is_regular=False):
