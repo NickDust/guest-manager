@@ -16,6 +16,7 @@ class LoginPage:
                     st.error("incorrect username or password")
                     return
                 st.session_state["logged_in"] = True
+                st.session_state["cancel_token"] = False
                 st.success("Logged in!")    
                 if not st.session_state["logged_in"]:
                     st.error("Invalid credential")

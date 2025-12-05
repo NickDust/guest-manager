@@ -9,7 +9,6 @@ import extra_streamlit_components as stx
 
 cookie_manager = stx.CookieManager()
 cookie_token = cookie_manager.get("auth_token")
-st.write(cookie_token)
 
 if "username" not in st.session_state:
     st.session_state["username"] = ""
@@ -32,7 +31,7 @@ if st.session_state["cancel_token"] == True:
     if cookie_token:
         cookie_manager.delete("auth_token")
     
-if cookie_token:
+if cookie_token and st.session_state["cancel_token"] == False:
     st.session_state["logged_in"] = True
     token = cookie_token.get("token")
     username = cookie_token.get("username")
