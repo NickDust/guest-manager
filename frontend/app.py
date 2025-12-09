@@ -6,6 +6,7 @@ from pages_st.add_guest import AddGuest
 from pages_st.guest_list import GuestList
 from pages_st.dashboard import Dashboard
 import extra_streamlit_components as stx
+from styles import load_css
 
 cookie_manager = stx.CookieManager()
 cookie_token = cookie_manager.get("auth_token")
@@ -42,9 +43,12 @@ if cookie_token and st.session_state["cancel_token"] == False:
 class App:
     def __init__(self):
         st.set_page_config(page_title="Guest Manager", page_icon=":wine_glass:")
-        st.write(st.session_state)
+        st.markdown(load_css(),unsafe_allow_html=True)
+
+        # st.write(st.session_state)
         st.title("Guest Manager")
-        st.sidebar.title("Navigation")
+        logo = st.sidebar.image("pages_st/logo/logo.png", width=200)
+        title = st.sidebar.title("Navigation")
 
         #--SideBar Slider--
         values = st.sidebar.slider("How much i hate this place today?", min_value=0, max_value=100, key="hate")
